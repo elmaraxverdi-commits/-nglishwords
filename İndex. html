@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>İnglishwords Concept</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f0f8ff; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .word-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .word { background: #fff; padding: 10px 15px; border-radius: 8px; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .word:hover { background: #e0f7fa; }
+    #info { margin-top: 30px; text-align: center; font-size: 18px; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>İnglishwords Concept Edition</h1>
+  <div class="word-list" id="wordList"></div>
+  <div id="info">Bir kelimeye tıkla 👆</div>
+  <script>
+    const words = [
+      { word: "Champagne", meaning: "Şampanya", pronunciation: "şampeny" },
+      { word: "Grooming", meaning: "Bakım yapma", pronunciation: "gruuminğ" },
+      { word: "Multiply", meaning: "Çarpmak / çoğalmak", pronunciation: "maldıplay" },
+      { word: "Greatness", meaning: "Büyüklük", pronunciation: "gıreytnıs" },
+      { word: "Cute", meaning: "Sevimli", pronunciation: "kyuut" },
+      { word: "Owner", meaning: "Sahip", pronunciation: "ovnır" }
+    ];
+    const wordList = document.getElementById("wordList");
+    const info = document.getElementById("info");
+    words.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "word";
+      div.textContent = item.word;
+      div.onclick = () => {
+        info.innerHTML = `<strong>${item.word}</strong><br>Türkçesi: ${item.meaning}<br>Okunuşu: <em>${item.pronunciation}</em>`;
+        const utter = new SpeechSynthesisUtterance(item.word);
+        utter.lang = 'en-US';
+        window.speechSynthesis.speak(utter);
+      };
+      wordList.appendChild(div);
+    });
+  </script>
+</body>
+</html>
